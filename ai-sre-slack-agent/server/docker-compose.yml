@@ -1,0 +1,57 @@
+name: toy-shop
+
+# LISTEN is who can open the pages: only this computer, unless .env says LISTEN=0.0.0.0
+services:
+  shop:
+    build: .
+    container_name: shop
+    init: true
+    restart: unless-stopped
+    ports: ["${LISTEN:-127.0.0.1}:8080:8080"]
+    environment:
+      OTEL_SERVICE_NAME: toy-shop
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+      OTEL_METRIC_EXPORT_INTERVAL: 5000   # send every 5 seconds
+
+  payments:                # fake customers. Change the rate: PAY_RATE=10 docker compose up -d payments
+    build: .
+    container_name: payments
+    init: true
+    restart: unless-stopped
+    command: ["python", "payments.py", "--url", "http://shop:8080", "--rate", "${PAY_RATE:-2}"]
+
+  collector:
+    image: otel/opentelemetry-collector:0.167.0
+    restart: unless-stopped
+    command: ["--config=/etc/otel-collector.yml"]
+    volumes:
+      - ./otel-collector.yml:/etc/otel-collector.yml:ro
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  loki:                    # stores the logs
+    image: grafana/loki:3.7.11
+    restart: unless-stopped
+    volumes:
+      - loki-data:/loki
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    restart: unless-stopped
+    ports: ["${LISTEN:-127.0.0.1}:3000:3000"]   # home network only, never the open internet
+    environment:
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-http://slack-webhook-not-set.invalid}   # put yours in .env
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  prometheus-data:
+  loki-data:
+  grafana-data:

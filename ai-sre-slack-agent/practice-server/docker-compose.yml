@@ -1,0 +1,17 @@
+name: practice-server
+
+services:
+  server:
+    build:
+      context: ../server
+      dockerfile: ../practice-server/Dockerfile
+    container_name: practice-server
+    hostname: toy-shop-server
+    init: true
+    restart: unless-stopped
+    ports: ["127.0.0.1:2222:22"]   # only this computer can log in
+    environment:
+      USER: ${USER:-owner}         # who the deploy log says did it
+    volumes:
+      - ~/.ssh/sre_agent.pub:/run/agent.pub:ro
+      - /var/run/docker.sock:/var/run/docker.sock   # so it can deploy the real shop container

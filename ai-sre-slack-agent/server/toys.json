@@ -1,0 +1,10 @@
+[
+  {"id": "daruma", "name": "Wobbly Daruma", "japanese": "だるま", "price": 1200, "color": "#ffcf3f", "about": "Push him over. He gets back up."},
+  {"id": "neko", "name": "Lucky Waving Cat", "japanese": "まねきねこ", "price": 1800, "color": "#f58a7b", "about": "Waves in good luck, all day long."},
+  {"id": "onigiri", "name": "Onigiri Cushion", "japanese": "おにぎり", "price": 2400, "color": "#a9cf86", "about": "A rice ball you can hug."},
+  {"id": "akabeko", "name": "Nodding Red Cow", "japanese": "あかべこ", "price": 1600, "color": "#8fd0ee", "about": "Agrees with everything you say."},
+  {"id": "kokeshi", "name": "Kokeshi Doll", "japanese": "こけし", "price": 2200, "color": "#c9b4ec", "about": "Painted wood, very good listener."},
+  {"id": "shiba", "name": "Loaf Shiba", "japanese": "しばいぬ", "price": 2800, "color": "#9adbc8", "about": "Half dog, half bread. Fully plush."},
+  {"id": "koinobori", "name": "Carp Streamer", "japanese": "こいのぼり", "price": 1500, "color": "#fbb8c9", "about": "Swims whenever the wind blows."},
+  {"id": "kendama", "name": "Kendama", "japanese": "けんだま", "price": 1400, "color": "#e3e57f", "about": "Catch the ball. Good luck."}
+]
