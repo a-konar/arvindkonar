@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">How the AI SRE Slack agent works</title>
+<desc id="desc">The toy shop sends numbers and logs through an OpenTelemetry Collector to Prometheus, Loki and Grafana. Grafana posts an alert in Slack. The agent on a Mac reads Grafana and what changed on the server, asks a local AI model, checks its memory files, and replies in the Slack thread. A person ships the fix.</desc>
+<defs><marker id="c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16d5ff"/></marker><marker id="cs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16d5ff"/></marker><marker id="o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9320"/></marker><marker id="os" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff9320"/></marker><marker id="w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker><marker id="ws" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.500" markerHeight="4.500" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker><style>text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#fff}.t{font-size:25px;font-weight:700;text-anchor:middle}.s{font-size:19px;fill:#a9b8d4;text-anchor:middle}.z{font-size:22px;font-weight:700;fill:#a9b8d4}.l{font-size:19px;fill:#dbe5f7}.n{font-size:20px;font-weight:700;fill:#071226;text-anchor:middle}</style></defs>
+<rect width="1600" height="900" fill="#071226"/>
+<rect x="40" y="40" width="1060" height="450" rx="22" fill="#0c1b36" stroke="#2a426e" stroke-width="2"/><text x="64" y="76" class="z">Linux server, running Docker</text>
+<rect x="40" y="570" width="1060" height="290" rx="22" fill="#0c1b36" stroke="#2a426e" stroke-width="2"/><text x="64" y="606" class="z">Your Mac</text>
+<rect x="70" y="150" width="165" height="100" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="152.5" y="196.0" class="t">Customers</text>
+<text x="152.5" y="223.0" class="s">fake payments</text>
+<rect x="290" y="150" width="165" height="100" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="372.5" y="196.0" class="t">Toy shop</text>
+<text x="372.5" y="223.0" class="s">Omocha</text>
+<rect x="510" y="150" width="180" height="100" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="600.0" y="196.0" class="t">Collector</text>
+<text x="600.0" y="223.0" class="s">OpenTelemetry</text>
+<rect x="742" y="95" width="172" height="90" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="828.0" y="136.0" class="t">Prometheus</text>
+<text x="828.0" y="163.0" class="s">numbers</text>
+<rect x="742" y="215" width="172" height="90" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="828.0" y="256.0" class="t">Loki</text>
+<text x="828.0" y="283.0" class="s">logs</text>
+<rect x="950" y="150" width="130" height="100" rx="14" fill="#13284e" stroke="#16d5ff" stroke-width="2.500"/>
+<text x="1015.0" y="196.0" class="t">Grafana</text>
+<text x="1015.0" y="223.0" class="s">alerts</text>
+<path d="M235 200 L284 200" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M455 200 L504 200" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M690 185 L716 185 L716 140 L736 140" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M690 215 L716 215 L716 260 L736 260" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M914 140 L931 140 L931 185 L944 185" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M914 260 L931 260 L931 215 L944 215" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<rect x="140" y="370" width="300" height="90" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="290.0" y="411.0" class="t">What changed</text>
+<text x="290.0" y="438.0" class="s">deploy log and Git</text>
+<rect x="560" y="370" width="300" height="90" rx="14" fill="#13284e" stroke="#ff9320" stroke-width="2.500"/>
+<text x="710.0" y="411.0" class="t">Look-only login</text>
+<text x="710.0" y="438.0" class="s">4 commands, nothing else</text>
+<path d="M560 415 L446 415" fill="none" stroke="#ff9320" stroke-width="4" stroke-linejoin="round" marker-end="url(#o)"/>
+<rect x="1200" y="60" width="340" height="90" rx="14" fill="#13284e" stroke="#ffffff" stroke-width="2.500"/>
+<text x="1370.0" y="101.0" class="t">You</text>
+<text x="1370.0" y="128.0" class="s">check it, then ship the fix</text>
+<rect x="1200" y="240" width="340" height="110" rx="14" fill="#13284e" stroke="#ffffff" stroke-width="2.500"/>
+<text x="1370.0" y="291.0" class="t">Slack</text>
+<text x="1370.0" y="318.0" class="s">#alerts</text>
+<path d="M1370 156 L1370 234" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" marker-end="url(#w)" marker-start="url(#ws)"/>
+<path d="M1080 200 L1140 200 L1140 280 L1194 280" fill="none" stroke="#16d5ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#c)"/>
+<rect x="80" y="630" width="330" height="95" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="245.0" y="673.5" class="t">Inkling, in Ollama</text>
+<text x="245.0" y="700.5" class="s">free, local AI model</text>
+<rect x="80" y="745" width="330" height="95" rx="14" fill="#13284e" stroke="#2f4c80" stroke-width="2.500"/>
+<text x="245.0" y="788.5" class="t">Memory files</text>
+<text x="245.0" y="815.5" class="s">past incidents and fixes</text>
+<rect x="560" y="655" width="340" height="150" rx="14" fill="#3a2410" stroke="#ff9320" stroke-width="2.500"/>
+<text x="730.0" y="714.0" class="t">AI agent</text>
+<text x="730.0" y="741.0" class="s">agent.py</text>
+<text x="730.0" y="765.0" class="s">reads, decides, replies</text>
+<path d="M554 690 L416 690" fill="none" stroke="#ff9320" stroke-width="4" stroke-linejoin="round" marker-end="url(#o)" marker-start="url(#os)"/>
+<path d="M554 775 L416 775" fill="none" stroke="#ff9320" stroke-width="4" stroke-linejoin="round" marker-end="url(#o)" marker-start="url(#os)"/>
+<path d="M710 655 L710 466" fill="none" stroke="#ff9320" stroke-width="4" stroke-linejoin="round" marker-end="url(#o)"/>
+<path d="M850 655 L850 530 L1015 530 L1015 256" fill="none" stroke="#ff9320" stroke-width="4" stroke-linejoin="round" marker-end="url(#o)"/>
+<path d="M1450 350 L1450 770 L906 770" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" marker-end="url(#w)"/>
+<path d="M900 690 L1300 690 L1300 356" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" marker-end="url(#w)"/>
+<circle cx="400" cy="288" r="17" fill="#16d5ff"/><text x="400" y="295" class="n">1</text>
+<text x="427" y="295" class="l" text-anchor="start">numbers and logs</text>
+<circle cx="1140" cy="240" r="17" fill="#16d5ff"/><text x="1140" y="247" class="n">2</text>
+<text x="1140" y="315" class="l" text-anchor="middle">alert</text>
+<circle cx="1450" cy="560" r="17" fill="#ffffff"/><text x="1450" y="567" class="n">3</text>
+<text x="1477" y="567" class="l" text-anchor="start">Agent sees</text>
+<text x="1477" y="590" class="l" text-anchor="start">the alert</text>
+<circle cx="850" cy="612" r="17" fill="#ff9320"/><text x="850" y="619" class="n">4</text>
+<text x="877" y="619" class="l" text-anchor="start">reads numbers</text>
+<text x="877" y="642" class="l" text-anchor="start">and logs</text>
+<circle cx="710" cy="612" r="17" fill="#ff9320"/><text x="710" y="619" class="n">5</text>
+<text x="683" y="619" class="l" text-anchor="end">reads what</text>
+<text x="683" y="642" class="l" text-anchor="end">changed</text>
+<circle cx="1300" cy="560" r="17" fill="#ffffff"/><text x="1300" y="567" class="n">6</text>
+<text x="1273" y="567" class="l" text-anchor="end">Agent replies</text>
+<text x="1273" y="590" class="l" text-anchor="end">in the thread</text>
+<g transform="translate(1130 835)"><path d="M0 0h34" stroke="#16d5ff" stroke-width="5"/><text x="44" y="7" class="l">data</text><path d="M110 0h34" stroke="#ff9320" stroke-width="5"/><text x="154" y="7" class="l">agent looks</text><path d="M286 0h34" stroke="#ffffff" stroke-width="5"/><text x="330" y="7" class="l">chat</text></g>
+</svg>
