@@ -1,0 +1,62 @@
+:root { --ink: #2b2233; --red: #e5432d; --paper: #fffdf8; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); padding-bottom: 130px;
+  font: 17px/1.45 "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", ui-rounded, "Noto Sans JP", system-ui, sans-serif;
+}
+h1, h2, button { font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif; }
+
+header { text-align: center; padding: 0 20px 36px; overflow: hidden; text-wrap: balance; }
+.curtain { display: flex; justify-content: center; gap: 5px; border-top: 12px solid #a86f3c; margin: 0 -20px 26px; }
+.curtain span {
+  flex: 0 1 190px; padding: 14px 0 20px; background: var(--red); color: #fff;
+  font-size: clamp(42px, 8vw, 76px); line-height: 1.15; border-radius: 0 0 10px 10px;
+  transform-origin: top; animation: sway 1.6s ease-out both;
+}
+.curtain span:nth-child(even) { animation-delay: .12s; }
+@keyframes sway { 0% { transform: skewX(9deg); } 35% { transform: skewX(-6deg); } 70% { transform: skewX(3deg); } }
+h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.05; }
+
+#shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 20px; max-width: 1120px; margin: auto; padding: 0 20px; }
+.toy { background: var(--color); border-radius: 26px; padding: 20px; display: flex; flex-direction: column; }
+.toy img { width: 78%; margin: 0 auto 10px; transform-origin: 50% 92%; }
+.toy:hover img { animation: wobble .7s ease-in-out; }
+@keyframes wobble { 25% { transform: rotate(-9deg); } 55% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } }
+.toy h2 { font-size: 21px; line-height: 1.2; }
+.toy p { margin: 4px 0 16px; }
+.toy .buy { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+.price { font-size: 21px; }
+
+button { border: 0; border-radius: 99px; background: var(--ink); color: #fff; font-size: 17px; padding: 11px 20px; cursor: pointer; }
+button:hover { background: #46395a; }
+button:active { transform: scale(.96); }
+button:disabled { background: #d9d3dc; color: #6b6274; cursor: default; transform: none; }
+:focus-visible { outline: 4px solid #3f8fd2; outline-offset: 3px; }
+.note { text-align: center; padding: 34px 20px; }
+
+#basket {
+  position: fixed; inset: auto 0 0; display: flex; align-items: center; gap: 16px; min-height: 92px;
+  padding: 14px max(20px, calc((100vw - 1080px) / 2)); background: #fff; border-top: 4px solid var(--ink);
+}
+#message { flex: 1; }
+#basket.failed { background: #ffe1dc; border-color: var(--red); }
+#basket.paid { background: #e2f3d5; border-color: #5b9440; }
+#items { display: flex; gap: 6px; list-style: none; padding: 0; overflow-x: auto; }
+#items button { position: relative; width: 60px; height: 60px; padding: 5px; border-radius: 16px; background: var(--color); flex: none; }
+#items img { width: 100%; display: block; }
+#items b { position: absolute; right: 2px; bottom: 2px; min-width: 22px; border-radius: 99px; background: var(--ink); font-size: 13px; line-height: 22px; }
+#pay { background: var(--red); font-size: 20px; padding: 15px 28px; white-space: nowrap; }
+#pay:hover { background: #c93521; }
+#pay:disabled { background: #d9d3dc; }
+
+@media (max-width: 620px) {
+  #shelf { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px; }
+  .toy { padding: 14px; border-radius: 20px; }
+  .toy h2, .price { font-size: 17px; }
+  .toy p { font-size: 14px; }
+  .toy .buy { flex-wrap: wrap; gap: 8px; }
+  #basket { flex-wrap: wrap; gap: 10px; }
+  #message { flex-basis: 100%; font-size: 15px; }
+  #items { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

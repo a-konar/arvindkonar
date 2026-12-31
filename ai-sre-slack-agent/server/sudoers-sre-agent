@@ -1,0 +1,1 @@
+sre-agent ALL=(root) NOPASSWD: /usr/bin/docker ps

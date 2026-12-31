@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# The only thing the agent's SSH key can run. Look, don't touch.
+SHOP="${SHOP_DIR:-/srv/shop}"
+read -r what commit extra <<< "${SSH_ORIGINAL_COMMAND:-}"
+[ -z "$extra" ] || { echo "Not allowed." >&2; exit 1; }
+[ -z "$commit" ] || [ "$what" = diff ] || { echo "Not allowed." >&2; exit 1; }
+
+case "$what" in
+  deploys)
+    tail -n 10 "${DEPLOY_LOG:-/var/log/shop-deploys.log}" ;;
+  diff)
+    [[ "$commit" =~ ^[0-9a-f]{7,40}$ ]] || { echo "Give me a commit ID." >&2; exit 1; }
+    git --no-pager -c safe.directory="$SHOP" -C "$SHOP" show --stat --patch --no-ext-diff --no-textconv "$commit" | head -n 300 ;;
+  changes)
+    echo "== Packages installed, upgraded or removed (latest 20)"
+    grep -hE ' (install|upgrade|remove) ' /var/log/dpkg.log | tail -n 20
+    echo "== Files in /etc changed in the last 24 hours"
+    find /etc -type f -mmin -1440 -printf '%TY-%Tm-%Td %TH:%TM  %p\n' 2>/dev/null | sort | tail -n 20 ;;
+  status)
+    date -u; uptime; df -h /; free -m
+    sudo -n /usr/bin/docker ps ;;
+  *)
+    echo "Not allowed. Try: deploys, diff <commit>, changes, status" >&2; exit 1 ;;
+esac

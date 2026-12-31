@@ -1,0 +1,51 @@
+# The address comes from SLACK_WEBHOOK_URL in the .env file, so it never ends up in Git.
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Slack
+    receivers:
+      - uid: slack
+        type: slack
+        settings:
+          url: ${SLACK_WEBHOOK_URL}
+
+groups:
+  - orgId: 1
+    name: shop
+    folder: Shop
+    interval: 30s            # how often to check
+    rules:
+      - uid: checkout-failing
+        title: Checkout is failing
+        condition: B
+        for: 1m              # how long it has to stay bad
+        noDataState: NoData  # also tell us if the shop goes silent
+        execErrState: Error
+        dashboardUid: toy-shop
+        panelId: 5
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                100 * sum(rate(shop_checkouts_total{result="error"}[1m]))
+                / sum(rate(shop_checkouts_total[1m]))
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [5]}
+        annotations:
+          summary: More than 5 out of every 100 checkouts are failing.
+        notification_settings:
+          receiver: Slack
+          group_wait: 10s
+          group_interval: 1m
+          repeat_interval: 4h
