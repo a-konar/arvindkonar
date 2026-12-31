@@ -2,6 +2,10 @@
 
 A demo for a spare Ubuntu server on your home network. Don't put it on the open internet.
 
+![The toy shop sends numbers and logs to Grafana. Grafana alerts Slack. The AI agent looks at Grafana and at what changed on the server, then replies in Slack.](architecture.gif)
+
+Prefer a still picture? See [architecture.svg](architecture.svg).
+
 ## 1. Server: the shop and its numbers
 
 ```
